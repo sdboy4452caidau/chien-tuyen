@@ -46,7 +46,7 @@ h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 .ob{background:var(--red);padding:12px 14px;margin:16px -18px;font-size:19px;line-height:1.35;font-weight:600}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.vs div b{font-size:19px}.vs ul,.sheet ul{margin:4px 0;padding-left:18px}.vs li{color:var(--dim)}.sheet li{margin:5px 0}
 .bar{display:flex;gap:8px;margin-top:20px}.bar .go{flex:2}.bar button{flex:1}
-.wp{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,3.4em);gap:4px 6px;padding:8px 0;border-bottom:1px solid #453b30;align-items:baseline}.wp b{line-height:1.2}.wp span{text-align:right;color:var(--dim)}.wp.hd span,.wp.hd b{color:var(--ink);font-size:15px;line-height:1.1}
+.wp{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,3.4em);gap:4px 6px;padding:8px 0;border-bottom:1px solid #453b30;align-items:baseline}.wp b{line-height:1.2}.hr{display:flex;gap:8px;align-items:center;text-align:left;font-weight:700;line-height:1.15;background:none;padding:6px 0;min-height:44px}.hr svg{flex:none;color:#e0b45a}.hr:active svg{color:var(--ink)}.wp span{text-align:right;color:var(--dim)}.wp.hd span,.wp.hd b{color:var(--ink);font-size:15px;line-height:1.1}
 .st{display:grid;grid-template-columns:1fr auto auto;gap:7px 22px;font-size:19px;margin:16px 0}.st b{text-align:right}
 </style>
 <section id="brief" class="scr sheet" hidden><div class="in"></div></section>
@@ -90,6 +90,6 @@ input{font:700 24px "Saira Condensed",sans-serif;letter-spacing:.1em;text-transf
 /* ngôn ngữ: theo lựa chọn đã lưu; người chơi mới thì theo ngôn ngữ trình duyệt */
 var LANG=(function(){try{var s=localStorage.getItem('chientuyen'),l=(JSON.parse(s||'{}')||{}).lang;if(l==='vi'||l==='en')return l;if(s)return'vi'}catch(e){}return/^vi/i.test(navigator.language||'vi')?'vi':'en'})();
 if(LANG==='en'){document.documentElement.lang='en';document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset.en});document.querySelectorAll('[data-al]').forEach(function(e){e.setAttribute('aria-label',e.dataset.al)})}
-['data','map','sim','gl','bake','models','scene','ui','fps','relay','xl','net','pad'].forEach(function(f){var e=document.createElement('script');e.async=false;e.src=(LANG==='en'&&!/^(gl|bake|models|relay|xl)$/.test(f)?'en/':'')+f+'.js?v=3.6';document.body.appendChild(e)});
+['data','map','sim','gl','bake','models','scene','sound','ui','fps','relay','xl','net','pad'].forEach(function(f){var e=document.createElement('script');e.async=false;e.src=(LANG==='en'&&!/^(gl|bake|models|relay|xl|sound)$/.test(f)?'en/':'')+f+'.js?v=3.7';document.body.appendChild(e)});
 </script>
 </body></html>
