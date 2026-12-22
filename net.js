@@ -5,7 +5,7 @@
 const NET={on:false,host:false,guest:false,coop:false,pc:null,dc:null,E:[],st:0,code:'',lt:0};
 var NETtx=a=>{if(NET.guest)NET.send({c:a})};
 const LINK='https://sdboy4452caidau.github.io/chien-tuyen/',PFX='chientuyen-v3-';
-const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}];
+const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478','turn:eu-0.turn.peerjs.com:3478?transport=tcp','turn:us-0.turn.peerjs.com:3478?transport=tcp'],username:'peerjs',credential:'peerjsp'}];
 NET.send=o=>{const d=NET.dc;if(d&&d.readyState==='open'){try{const s=JSON.stringify(o);if(s.length<60000)d.send(s);else{const id=Math.random().toString(36).slice(2,7),n=Math.ceil(s.length/50000);for(let i=0;i<n;i++)d.send('#'+id+'|'+i+'|'+n+'|'+s.slice(i*50000,i*50000+50000))}}catch(e){}}};
 /* kênh báo hiệu */
 function sig(id,onmsg,onopen,onerr){if(location.hostname==='localhost'){const b=new BroadcastChannel('ct');b.onmessage=e=>{if(e.data.dst===id)onmsg(e.data)};setTimeout(onopen,50);return{send:m=>b.postMessage({...m,src:id}),close:()=>b.close()}}
