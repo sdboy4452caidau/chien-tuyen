@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Chiến Tuyến</title>
+<meta name="claude:search" content="Game chiến thuật thời gian thực (RTS) tiếng Việt, đồ hoạ 3D góc nhìn chéo, chơi bằng cảm ứng, chuột hoặc tay cầm. Người chơi chỉ huy bộ binh, xe tăng, pháo, công binh và hậu cần qua Thế chiến I, Thế chiến II, Điện Biên Phủ và thời hiện đại, với 10 trận đánh có thật và chế độ giao tranh tự do. Real-time strategy war game with destructible terrain, supply lines and soldier AI.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Saira+Stencil+One&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4efe2;--dim:#c3b9a5;--bg:#1c1814;--pan:#2a241d;--hi:#3b332a;--red:#d8432a;--blu:#8fc7e8;--ok:#a9cf6b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Saira Condensed","Arial Narrow",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+button{font:inherit;font-weight:600;color:inherit;background:var(--hi);border:0;border-radius:4px;min-height:44px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,button.pf{outline:3px solid var(--blu);outline-offset:1px}button:active{filter:brightness(1.25)}
+h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+#cv,#ov{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.scr{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="cv" aria-hidden="true"></canvas><canvas id="ov" aria-label="Chiến trường"></canvas>
+
+<style>
+#menu{background:linear-gradient(180deg,rgba(28,24,20,0) 0,rgba(28,24,20,.12) 18vh,rgba(28,24,20,.6) 34vh,rgba(28,24,20,.9) 52vh,#1c1814 72vh)}
+#menu .in{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+#menu header{height:40vh;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:16px;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+#menu h1{font:400 clamp(50px,15.5vw,92px)/1.12 "Saira Stencil One","Saira Condensed",Impact,sans-serif}
+#menu header p{font-size:19px;max-width:34ch;line-height:1.3}
+#eras{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px;touch-action:pan-x;scrollbar-width:none}
+#eras button{flex:none;text-align:left;padding:8px 14px;line-height:1.15;background:rgba(59,51,42,.92)}#eras b{display:block;font-size:19px}#eras span{font-size:15px;color:var(--dim)}
+#eras button.on{background:var(--red)}#eras button.on span{color:#ffe6dd}
+#es{margin:14px 0 6px;color:var(--dim)}
+.ms{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid #4a4035;padding:13px 0;align-items:center}
+.ms b{font-size:23px;line-height:1.15}.ms span{color:var(--dim);font-size:16px;grid-column:1}.ms i{grid-row:1/3;grid-column:2;font-style:normal;color:var(--ok);font-weight:700}
+.ms.fr{border:0}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.row button{flex:1 1 130px}
+.seg{display:flex;gap:4px}.seg button{flex:1;padding:6px 8px}.seg .on{background:var(--ink);color:var(--bg)}
+#ver{margin-top:16px;color:var(--dim);font-size:15px}#bC{flex:1 1 100%!important}
+.go{background:var(--red);font-size:20px;font-weight:700;min-height:54px}
+</style>
+<section id="menu" class="scr"><div class="in">
+<header><h1>Chiến Tuyến</h1><p>Chỉ huy từng tiểu đội, giữ đường tiếp tế, đánh lại những trận có thật.</p></header>
+<div id="eras"></div><p id="es"></p><div id="msl"></div>
+<div class="row"><button id="bC" class="go" hidden>Tiếp tục trận đang dở</button><button id="bA">Kho vũ khí</button><button id="bH">Cách chơi</button><button id="bS">Cài đặt</button></div><p id="ver"></p>
+</div></section>
+
+<style>
+.sheet{background:var(--bg)}.sheet .in{max-width:680px;margin:0 auto;padding:18px 18px 40px}.sheet h2{font:400 clamp(36px,10vw,54px)/1.02 "Saira Stencil One","Saira Condensed",Impact,sans-serif;margin:6px 0 4px}
+.sheet .mt{color:var(--dim);font-size:18px}.sheet .p{margin:16px 0;font-size:18px;line-height:1.5}.sheet h3{font-size:20px;margin:20px 0 6px}
+.ob{background:var(--red);padding:12px 14px;margin:16px -18px;font-size:19px;line-height:1.35;font-weight:600}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.vs div b{font-size:19px}.vs ul,.sheet ul{margin:4px 0;padding-left:18px}.vs li{color:var(--dim)}.sheet li{margin:5px 0}
+.bar{display:flex;gap:8px;margin-top:20px}.bar .go{flex:2}.bar button{flex:1}
+.wp{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,3.4em);gap:4px 6px;padding:8px 0;border-bottom:1px solid #453b30;align-items:baseline}.wp b{line-height:1.2}.wp span{text-align:right;color:var(--dim)}.wp.hd span,.wp.hd b{color:var(--ink);font-size:15px;line-height:1.1}
+.st{display:grid;grid-template-columns:1fr auto auto;gap:7px 22px;font-size:19px;margin:16px 0}.st b{text-align:right}
+</style>
+<section id="brief" class="scr sheet" hidden><div class="in"></div></section>
+<section id="info" class="scr sheet" hidden><div class="in"></div></section>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none}#hud button,#mm,#cards,#pan{pointer-events:auto}
+#top{position:relative;background:rgba(18,16,13,.72);padding:4px 8px;display:flex;gap:4px 10px;align-items:center;justify-content:space-between}#low{position:relative}
+#res{display:flex;gap:11px;flex:0 1 auto;font-size:14px;line-height:1.1;color:var(--dim)}#res b{display:block;font-size:19px;color:var(--ink)}#res .lo b{color:#ff8b6e}
+#ctl{display:flex;gap:4px}#ctl button{padding:4px 7px;min-width:44px}#ctl svg{width:20px;height:20px;display:block;margin:auto}
+#obj{position:absolute;left:8px;top:6px;font-size:16px;line-height:1.25;text-shadow:0 1px 4px #000,0 0 8px #000;max-width:calc(100% - 130px)}#obj b{font-size:18px}
+#note{margin-top:6px}#note button{display:block;text-align:left;min-height:0;padding:5px 9px;margin-bottom:4px;font-size:16px;line-height:1.2;background:rgba(28,24,20,.88)}#note .g{box-shadow:inset 0 0 0 1.5px #6d9440}#note .b{box-shadow:inset 0 0 0 1.5px #c5472e}
+#mm{position:absolute;right:8px;top:8px;width:96px;height:144px;border:2px solid #1c1814;background:#000;touch-action:none}
+#bot{position:absolute;left:0;right:0;bottom:0;background:rgba(18,16,13,.78);padding-bottom:env(safe-area-inset-bottom)}
+#cards{display:flex;gap:5px;overflow-x:auto;padding:6px 8px 0;touch-action:pan-x;scrollbar-width:none}
+.cd{flex:none;width:74px;padding:4px 6px 5px;text-align:left;line-height:1.05;font-size:13px;min-height:58px;display:flex;flex-direction:column;justify-content:space-between;background:#2f4552}.cd svg{width:27px;height:16px;display:block}.cd.on{background:var(--ink);color:#1c1814}.cd i{display:block;height:4px;background:#0006;margin-top:3px}.cd i u{display:block;height:4px;background:var(--ok)}.cd i.a u{background:#e0b45a}.cd.brk{background:#6b2a1c}.cd.brk.on{color:#fff}.cd s{text-decoration:none;float:right;font-weight:700}
+#act{display:flex;gap:5px;padding:6px 8px 8px;overflow-x:auto;touch-action:pan-x;scrollbar-width:none}#act button{flex:1 0 auto;padding:6px 8px}#act .on{background:var(--ink);color:var(--bg)}#act .r{background:var(--red)}
+#pan{position:absolute;left:0;right:0;bottom:100%;background:#1c1814f7;max-height:46vh;overflow-y:auto;padding:8px;touch-action:pan-y;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
+#pan button{text-align:left;padding:8px 10px;line-height:1.2;background:var(--pan)}#pan button:disabled{opacity:.45}#pan b{display:block;font-size:18px}#pan span{display:block;font-size:14.5px;color:var(--dim)}#pan em{font-style:normal;color:#f0c877;font-size:15px}
+#hint{position:absolute;left:8px;right:8px;bottom:100%;margin-bottom:8px;background:var(--ink);color:#1c1814;padding:9px 12px;border-radius:4px;font-size:17px;line-height:1.3;font-weight:600;display:flex;gap:10px;align-items:center}#hint button{background:#1c1814;color:var(--ink);flex:none}
+@media(min-width:900px){#bot{left:50%;right:auto;transform:translateX(-50%);width:860px;border-radius:6px 6px 0 0}#mm{width:140px;height:210px}#menu{background:linear-gradient(90deg,rgba(20,17,14,.93) 0,rgba(20,17,14,.8) 38%,rgba(20,17,14,0) 66%)}#menu .in{margin:0;max-width:600px;padding-left:44px}#menu header{height:30vh}}
+@media(max-height:480px){#mm{width:72px;height:108px}#cards .cd{min-height:44px}#menu header{height:44vh;min-height:120px}}
+</style>
+<div id="hud" hidden>
+<div id="top"><div id="res"></div><div id="ctl"><button id="cS" aria-label="Tốc độ">1×</button><button id="cP" aria-label="Tạm dừng"></button><button id="cM" aria-label="Menu"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button></div></div>
+<div id="low"><div id="obj"><div id="ot"></div><div id="note"></div></div>
+<canvas id="mm" width="192" height="288" aria-label="Bản đồ nhỏ"></canvas></div>
+<div id="bot"><div id="hint" hidden><span></span><button>Đã hiểu</button></div><div id="pan" hidden></div><div id="cards"></div><div id="act"></div></div>
+</div>
+<script src="data.js"></script><script src="map.js"></script><script src="sim.js"></script><script src="gl.js"></script><script src="bake.js"></script><script src="models.js"></script><script src="scene.js"></script><script src="ui.js"></script><script src="pad.js"></script>
+</body></html>
