@@ -38,13 +38,14 @@ const W={
  dshk:{...auto,T:1.7,b:82,f:9500,d:.022,e:.1,el:.3,dr:3,rpm:600,mc:'heavy',ml:.14,l:330,c:'heavy'},
  mp18:{...smg,b:178,f:7800,rpm:450,mc:'heavy',ml:.3},thom:{...smg,b:128,f:6200,T:.55,e:.042,rpm:700,mc:'heavy',ml:.22},ppsh:{...smg,b:225,f:11500,T:.36,d:.007,e:.026,rpm:1000,mc:'tin',ml:.26},mp40:{...smg,b:182,f:8200,rpm:500,mc:'tin',ml:.3},k50:{...smg,b:218,f:11000,rpm:900,T:.37,d:.007},mat49:{...smg,b:176,f:8600,rpm:600,ml:.32},
  m16:{...B,T:.48,b:205,f:15500,d:.008,e:.038,el:.17,rpm:800,mc:'tin',ml:.15,re:'mag',spring:1,l:180},ak:{...B,T:.65,b:148,f:11200,d:.013,e:.05,rpm:600,mc:'tin',ml:.3,re:'mag',l:190},
+ m16v:{...B,T:.5,b:198,f:15800,d:.008,e:.04,el:.18,rpm:750,mc:'tin',ml:.16,re:'mag',spring:1,l:180},m60:{...auto,b:138,f:12200,rpm:550,mc:'heavy',ml:.16,T:.8},m2hb:{...auto,T:1.7,b:78,f:9800,d:.022,e:.1,el:.3,dr:3,rpm:500,mc:'heavy',ml:.18,l:330,c:'heavy'},m40s:{...bolt,b:147,f:13400,e:.072},ak47:{...B,T:.68,b:142,f:10800,d:.013,e:.052,rpm:600,mc:'heavy',ml:.22,re:'mag',l:192},rpd:{...auto,b:150,f:11600,rpm:650,mc:'tin',ml:.24},sks:{...B,b:144,f:11200,T:.7,mc:'tin',ml:.22},
  pist:{...smg,T:.4,b:200,f:8600,ml:.2,l:120},webl:{...smg,T:.6,b:140,f:6800,ml:0,l:130},ruby:{...smg,b:235,f:9500,l:110},
  tgew:{...bolt,T:1.6,b:88,f:10500,d:.021,e:.1,el:.3,dr:3,l:300,c:'heavy',mc:'heavy'},ptrd:{...bolt,T:1.9,b:80,f:11500,d:.024,e:.11,el:.32,dr:3.2,l:320,c:'heavy',mc:'heavy'},
  /* pháo: cal = cỡ nòng mm, v = độ căng (sơ tốc) */
  p37s:{g:1,cal:37,v:.45},p6:{g:1,cal:57,v:.5},p75m:{g:1,cal:75,v:.6},fk77:{g:1,cal:77,v:.55},m3g:{g:1,cal:75,v:.7},f34:{g:1,cal:76,v:.75},kwk40:{g:1,cal:75,v:.9},kwk36:{g:1,cal:88,v:.95},zis3:{g:1,cal:76,v:.8},m57:{g:1,cal:57,v:1},pak40:{g:1,cal:75,v:1},sp75:{g:1,cal:75,v:.45},how105:{g:1,cal:105,v:.4},m24g:{g:1,cal:75,v:.7},
- m256:{g:1,cal:120,v:1.15},d81:{g:1,cal:125,v:1.1},m242:{g:1,cal:25,v:1.1,rpm:200},grom:{g:1,cal:73,v:.45},
- stok:{m:1,cal:81},minw:{m:1,cal:76},m2mo:{m:1,cal:60},bm82:{m:1,cal:82},gw34:{m:1,cal:81},mtr82:{m:1,cal:82},mtr81:{m:1,cal:81},m224:{m:1,cal:60},mo82:{m:1,cal:82},
- bazo:{r:'baz'},pzf:{r:'pzf'},skz:{r:'skz'},rpg:{r:'rpg'},jav:{r:'jav'}};
+ m256:{g:1,cal:120,v:1.15},d81:{g:1,cal:125,v:1.1},m242:{g:1,cal:25,v:1.1,rpm:200},grom:{g:1,cal:73,v:.45},g90:{g:1,cal:90,v:.9},m32:{g:1,cal:76,v:1},d10:{g:1,cal:100,v:.95},d56:{g:1,cal:76,v:.75},d44:{g:1,cal:85,v:.85},
+ stok:{m:1,cal:81},minw:{m:1,cal:76},m2mo:{m:1,cal:60},bm82:{m:1,cal:82},gw34:{m:1,cal:81},mtr82:{m:1,cal:82},mtr81:{m:1,cal:81},m224:{m:1,cal:60},mo82:{m:1,cal:82},m29:{m:1,cal:81},
+ bazo:{r:'baz'},pzf:{r:'pzf'},skz:{r:'skz'},rpg:{r:'rpg'},jav:{r:'jav'},m72:{r:'baz'},b40:{r:'pzf'},b41:{r:'rpg'}};
 for(const k in W){const w=W[k];if(w.g){w.c=w.cal>60?'big':'gun';w.l=260+w.cal*4.2;w.re='gun'}if(w.m){w.c='heavy';w.l=230+w.cal;w.re='tube'}if(w.r){w.c='gun';w.l=w.r==='jav'?260:380;w.re='tube'}}
 
 function shot(id){const w=W[id]||W.k98,o=buf(w.g?.9:w.m?.5:w.r?2.2:w.rpm?.24:.42);
@@ -107,6 +108,7 @@ const EN={
  pz4:{n:12,rpm:2500,id:.3,p:[104,265],rough:.18,w:.35,tr:'steel',l:320,wh:[1240,.05]},tiger:{n:12,rpm:2200,id:.3,p:[64,168],rough:.24,w:.45,tr:'heavy',l:400,wh:[720,.07]},sdk:{n:6,rpm:2700,id:.32,p:[118,280],rough:.2,w:.25,tr:'steel',l:240},
  chaf:{n:16,rpm:2400,id:.3,p:[98,220],rough:.22,un:.25,w:.25,tr:'rub',l:290},abr:{tb:1,l:340,id:.72,tr:'rub'},brad:{n:8,rpm:2200,id:.34,p:[82,225],rough:.25,dz:.6,un:.18,w:.3,tr:'rub',l:310,wh:[2250,.07]},hum:{n:8,rpm:2700,id:.3,p:[110,270],rough:.2,dz:.55,un:.2,w:.25,l:220},
  t72:{n:12,rpm:1900,id:.38,p:[70,195],rough:.32,dz:.8,w:.3,tr:'steel',l:380,wh:[1850,.08]},bmp:{n:6,rpm:2400,id:.34,p:[92,240],rough:.28,dz:.7,w:.25,tr:'steel',l:290,wh:[1500,.06]},
+ m48:{n:12,rpm:2300,id:.34,p:[80,212],rough:.28,dz:.65,w:.3,tr:'rub',l:360,wh:[1100,.05]},m41:{n:6,rpm:2700,id:.32,p:[108,262],rough:.26,w:.3,tr:'rub',l:290},m113:{n:12,rpm:2400,id:.34,p:[122,300],rough:.2,dz:.55,w:.25,tr:'rub',l:270,wh:[1950,.09]},t54:{n:12,rpm:1950,id:.37,p:[72,198],rough:.33,dz:.8,w:.3,tr:'steel',l:380,wh:[1500,.06]},pt76:{n:6,rpm:1850,id:.38,p:[84,220],rough:.32,dz:.72,w:.28,tr:'steel',l:300,wh:[1150,.05]},
  truck:{n:6,rpm:2300,id:.3,p:[112,270],rough:.25,w:.25,l:210,wh:[640,.05]},mtruck:{n:6,rpm:2000,id:.34,p:[86,215],rough:.22,dz:.7,w:.3,l:250,wh:[2600,.08]},wagon:{horse:1,l:200},bike:{bike:1,l:120}};
 /* lọc vòng tròn để vòng lặp không bị "tạch" */
 function loopN(o,a,f,q,m,mod){const n=o.length;let z1=0,z2=0;const g=Math.tan(Math.PI*f/S),k=1/q,a1=1/(1+g*(g+k)),a2=g*a1,a3=g*a2,src=new Float32Array(n);for(let i=0;i<n;i++)src[i]=rn()*2-1;for(let r=0;r<2;r++)for(let i=0;i<n;i++){const x=src[i],v3=x-z2,v1=a1*z1+a2*v3,v2=z2+a2*z1+a3*v3;z1=2*v1-z1;z2=2*v2-z2;if(r)o[i]+=(m==='l'?v2:m==='b'?v1*k:x-k*v1-v2)*a*(mod?mod(i/n):1)}}
@@ -127,6 +129,7 @@ function track(k){const c={iron:[7,.9,.7,0],rub:[17,.35,1.35,.12],steel:[15,.75,
 const LP_={
  wheel(){const o=buf(2);loopN(o,.7,480,.7,'l');loopN(o,.25,1500,.8,'b');for(let i=0;i<30;i++){const x=buf(.03);noise(x,{a:.3*rn(),dec:.004,f0:2600,f1:900,ft:.01});add(o,rn()*o.length|0,x)}return rms(o,.13)},
  heli(){/* cánh quạt chém gió */const o=buf(2),n=Math.round(19.2*2);for(let i=0;i<n;i++){const x=buf(.09),a=i%4===0?1.1:.95;tone(x,{a:.9*a,f0:190,f1:62,ft:.012,dec:.018});noise(x,{a:2.4*a,att:.003,dec:.013,f0:2300,f1:300,ft:.01});add(o,i/n*o.length|0,x)}loopN(o,.3,1100,.7,'b',t=>.6+.4*Math.cos(t*PI2_*n));for(const[f,a]of[[1180,.05],[2360,.03],[3140,.03]])for(let i=0;i<o.length;i++)o[i]+=Math.sin(PI2_*f*i/S)*a;return rms(o,.3)},
+ huey(){/* UH-1: hai cánh, tiếng phành phạch */const o=buf(1.85),n=20;for(let i=0;i<n;i++){const x=buf(.13),a=rg(.92,1.08);tone(x,{a:1.1*a,f0:170,f1:46,ft:.018,dec:.03});noise(x,{a:2.8*a,att:.004,dec:.02,f0:1500,f1:240,ft:.016});noise(x,{t:.012,a:1.2*a,dec:.012,f0:900,f1:400,ft:.01,m:'b',q:1.3});add(o,i/n*o.length|0,x)}loopN(o,.25,900,.7,'b');for(const[f,a]of[[1620,.035],[3240,.02]])for(let i=0;i<o.length;i++)o[i]+=Math.sin(PI2_*f*i/S)*a;return rms(o,.3)},
  drone(){const o=buf(2);for(const f of[402,409.5,418,431])for(let h=1;h<14;h++){const w=PI2_*f*h/S,p=rn()*6;for(let i=0;i<o.length;i++)o[i]+=Math.sin(w*i+p+.5*h*Math.sin(PI2_*3*i/o.length+f))*.24/Math.pow(h,.75)}loopN(o,.6,3600,1,'b');return rms(o,.24)},
  prop(){/* động cơ hình sao 18 xi-lanh, bổ nhào */const o=buf(2),n=2*380;for(let i=0;i<n;i++){const x=buf(.02),a=rg(.8,1.2);tone(x,{a,f0:260,f1:120,ft:.003,dec:.005});noise(x,{a:1.1*a,dec:.003,f0:2500,f1:500,ft:.003});add(o,i/n*o.length|0,x)}for(let h=1;h<9;h++)for(let i=0;i<o.length;i++)o[i]+=Math.sin(PI2_*88*h*i/S)*.3/Math.pow(h,.5);loopN(o,.7,900,.7,'l');return rms(o,.3)},
  jet(){const o=buf(2.5);loopN(o,1,420,.6,'l');loopN(o,.7,1400,.7,'b');loopN(o,.4,4200,1,'b');const c=PI2_/S;for(const[f,a]of[[2400,.03],[3920,.02]])for(let i=0;i<o.length;i++)o[i]+=Math.sin(c*f*i)*a;return rms(o,.33)},
@@ -188,7 +191,7 @@ function sndTick(dt){if(!AC||AC.state!=='running'||!G)return;const n=AC.currentT
  L.sort((a,b)=>b[0]-a[0]);for(const[,v,e,r0,q]of L.slice(0,6)){const own=FP.on&&FP.v===v,r=cl(r0,0,1.15),i='v'+v.id;if(e.horse||e.bike){if(r>.08)sLoop(i,'e:'+v.d.id,q,.5,.55+r*.5);continue}
   sLoop(i,'e:'+v.d.id,q,(own?.42:.3)*(.55+.45*Math.min(1,r*1.6)),(e.id+(1-e.id)*r)*(1+.012*Math.sin(n*1.7+v.id)),own?4200:0);if(r>.06)sLoop(i+'k',e.tr?'k:'+e.tr:'l:wheel',q,(own?.34:e.tr?.25:.12)*Math.min(1,.25+r),.35+r*.8,own?3200:0)}
  const dop=(p,q)=>{const vr=p._d?(q.d-p._d)/D:0;p._d=q.d;return cl(1-vr/1500,.72,1.35)};
- G.pl.forEach((p,i)=>{if(p.msl){if(p.t>4.7&&!p.wz){p.wz=1;sPlay('o:mslin',sPos(p.x,p.y,1100),1,n)}return}if(p.heli){const q=sPos(p.x,p.y,430);sLoop('h'+i,'l:heli',q,.6,(p.drop?.92:1)*dop(p,q))}else{const q=sPos(p.x,p.y,520),m=G.era==='mod';sLoop('p'+i,m?'l:jet':'l:prop',q,m?1:.75,dop(p,q))}});
+ G.pl.forEach((p,i)=>{if(p.msl){if(p.t>4.7&&!p.wz){p.wz=1;sPlay('o:mslin',sPos(p.x,p.y,1100),1,n)}return}if(p.heli){const q=sPos(p.x,p.y,430);sLoop('h'+i,G.era==='vn'?'l:huey':'l:heli',q,.6,(p.drop?.92:1)*dop(p,q))}else{const q=sPos(p.x,p.y,520),m=G.era==='mod'||G.era==='vn';sLoop('p'+i,m?'l:jet':'l:prop',q,m?1:.75,dop(p,q))}});
  G.dr.forEach((d,i)=>{const q=sPos(d.x,d.y,190);sLoop('d'+i,'l:drone',q,.42,dop(d,q))});
  {let b=null,bg=.03;for(const w of G.wr)if(G.t-w.t<w.burn&&w.burn>5){const q=sPos(w.x,w.y,130);if(q.g>bg){bg=q.g;b=q}}if(b)sLoop('f','l:fire',b,.4,1)}
  sLoop('w','l:wind',{g:G.demo?.3:1,p:0,f:9000},FP.on?.2:.12,1);

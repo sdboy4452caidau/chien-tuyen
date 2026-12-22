@@ -52,3 +52,7 @@ Mã nguồn, mô hình và hiệu ứng được tạo cùng Claude. Số liệu
 Chọn **Tiếng Việt** hoặc **English** ở góc trên màn hình chính. Hai người chơi có thể dùng hai ngôn ngữ khác nhau.
 
 Pick **Tiếng Việt** or **English** at the top of the main screen. Two players can use different languages.
+
+## Chiến tranh Việt Nam
+
+Bảy trận có thật, mỗi trận chọn được một trong hai phía: Khe Sanh 1968, Sài Gòn – Chợ Lớn (Mậu Thân 1968), Thành nội Huế 1968, Hạ Lào 719 (Đồi 31, Bản Đông), Snuol 1971, Thành cổ Quảng Trị 1972, An Lộc 1972. Bản đồ mô phỏng địa hình chính của từng nơi, đã thu nhỏ cho vừa trò chơi.

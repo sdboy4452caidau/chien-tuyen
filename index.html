@@ -30,7 +30,7 @@ h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 .ms{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid #4a4035;padding:13px 0;align-items:center}
 .ms b{font-size:23px;line-height:1.15}.ms span{color:var(--dim);font-size:16px;grid-column:1}.ms i{grid-row:1/3;grid-column:2;font-style:normal;color:var(--ok);font-weight:700}
 .ms.fr{border:0}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.row button{flex:1 1 130px}
-.seg{display:flex;gap:4px}.seg button{flex:1;padding:6px 8px}.seg .on{background:var(--ink);color:var(--bg)}
+.seg{display:flex;gap:4px}.seg+.mt{margin-top:10px}.seg button{flex:1;padding:6px 8px}.seg .on{background:var(--ink);color:var(--bg)}
 #ver{margin-top:16px;color:var(--dim);font-size:15px}#bC,#bN{flex:1 1 100%!important}
 .go{background:var(--red);font-size:20px;font-weight:700;min-height:54px}
 </style>
@@ -90,6 +90,6 @@ input{font:700 24px "Saira Condensed",sans-serif;letter-spacing:.1em;text-transf
 /* ngôn ngữ: theo lựa chọn đã lưu; người chơi mới thì theo ngôn ngữ trình duyệt */
 var LANG=(function(){try{var s=localStorage.getItem('chientuyen'),l=(JSON.parse(s||'{}')||{}).lang;if(l==='vi'||l==='en')return l;if(s)return'vi'}catch(e){}return/^vi/i.test(navigator.language||'vi')?'vi':'en'})();
 if(LANG==='en'){document.documentElement.lang='en';document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset.en});document.querySelectorAll('[data-al]').forEach(function(e){e.setAttribute('aria-label',e.dataset.al)})}
-['data','map','sim','gl','bake','models','scene','sound','ui','fps','relay','xl','net','pad'].forEach(function(f){var e=document.createElement('script');e.async=false;e.src=(LANG==='en'&&!/^(gl|bake|models|relay|xl|sound)$/.test(f)?'en/':'')+f+'.js?v=3.7';document.body.appendChild(e)});
+['data','map','viet','sim','gl','bake','models','scene','sound','ui','fps','relay','xl','net','pad'].forEach(function(f){var e=document.createElement('script');e.async=false;e.src=(LANG==='en'&&!/^(gl|bake|models|relay|xl|sound)$/.test(f)?'en/':'')+f+'.js?v=3.8';document.body.appendChild(e)});
 </script>
 </body></html>

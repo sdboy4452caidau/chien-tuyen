@@ -44,8 +44,8 @@ function genMap(kind,seed){
  const river=(y,w,sh)=>{for(let x=0;x<GW;x++)for(let j=0;j<GH;j++){const c=y+Math.sin(x*.09)*4;const d=Math.abs(j-c);if(d<w)set(x,j,d>w-sh?SHAL:WAT)}};
  const town=(x0,y0,x1,y1,st,ruin,cols,dens=.85)=>{for(let y=y0;y<y1;y+=st+4)for(let x=x0;x<x1;x+=st+4){if(r()<dens){const w=I(st-3,st),h=I(st-3,st);bld(x+I(0,2),y+I(0,2),w,h,{ruin:r()<ruin,col:cols[I(0,cols.length-1)]})}else if(r()<.5)blob(x+4,y+4,3,TREE,.5)}};
  /* trang trí theo bối cảnh: tường rào, xe hơi, chợ, nhà máy */
- const dress=()=>{M.deco=[];const b=M.biome,free=(x,y)=>get(x,y)===GR&&!onRoad(x|0,y|0),urban=b==='desert'||b==='ash'||b==='snow';
-  const L=M.blds.filter(q=>!q.bun&&!q.big);for(const q of L){if(r()<({desert:.55,grass:.35,snow:.15,ash:.2,sand:.4}[b]||.2)){const g=2+(r()*2|0),x0=q.x-g,y0=q.y-g,x1=q.x+q.w+g-1,y1=q.y+q.h+g-1,gap=r()*4|0;for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){if(x!==x0&&x!==x1&&y!==y0&&y!==y1)continue;const mid=gap===0?y===y1&&Math.abs(x-(x0+x1)/2)<1.6:gap===1?y===y0&&Math.abs(x-(x0+x1)/2)<1.6:gap===2?x===x0&&Math.abs(y-(y0+y1)/2)<1.6:x===x1&&Math.abs(y-(y0+y1)/2)<1.6;if(!mid&&r()>.05&&free(x,y))set(x,y,LOW)}if(b==='desert')for(let i=0;i<4;i++){const x=I(x0+1,x1-1),y=pick([y0+1,y1-1]);if(free(x,y))set(x,y,TREE)}}}
+ const dress=()=>{M.deco=[];const b=M.biome,free=(x,y)=>get(x,y)===GR&&!onRoad(x|0,y|0),urban=b==='desert'||b==='ash'||b==='snow'||b==='sg';
+  const L=M.blds.filter(q=>!q.bun&&!q.big);for(const q of L){if(r()<({desert:.55,grass:.35,snow:.15,ash:.2,sand:.4,sg:.06,red:.1}[b]||.2)){const g=2+(r()*2|0),x0=q.x-g,y0=q.y-g,x1=q.x+q.w+g-1,y1=q.y+q.h+g-1,gap=r()*4|0;for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){if(x!==x0&&x!==x1&&y!==y0&&y!==y1)continue;const mid=gap===0?y===y1&&Math.abs(x-(x0+x1)/2)<1.6:gap===1?y===y0&&Math.abs(x-(x0+x1)/2)<1.6:gap===2?x===x0&&Math.abs(y-(y0+y1)/2)<1.6:x===x1&&Math.abs(y-(y0+y1)/2)<1.6;if(!mid&&r()>.05&&free(x,y))set(x,y,LOW)}if(b==='desert')for(let i=0;i<4;i++){const x=I(x0+1,x1-1),y=pick([y0+1,y1-1]);if(free(x,y))set(x,y,TREE)}}}
   if(urban){for(const w of M.roads){let n=0;for(let i=0;i<w.p.length-1;i++){const[a,c]=w.p[i],[d,e]=w.p[i+1],l=hyp(d-a,e-c);for(let t=60;t<l;t+=150+r()*220){const s=r()<.5?1:-1,k=w.w*.5+13,x=a+(d-a)*t/l-(e-c)/l*k*s,y=c+(e-c)*t/l+(d-a)/l*k*s,X=x/T|0,Y=y/T|0;if(free(X,Y)&&n++<16){set(X,Y,CAR)}}}}}
   if(b==='desert')for(const q of M.pts)for(let i=0;i<9;i++){const x=q.x+R(-q.r-40,q.r+40),y=q.y+R(-q.r-40,q.r+40);if(free(x/T|0,y/T|0))M.deco.push([2,x,y,r()*6,1,r()*4|0])}
   if(b==='snow'||b==='ash')for(let i=0;i<9;i++){const x=I(6,GW-8),y=I(18,GH-26);let ok_=true;for(let u=-1;u<3;u++)for(let v=-1;v<3;v++)if(!free(x+u,y+v))ok_=false;if(!ok_)continue;if(i%3){set(x,y,WALL);M.deco.push([3,x*T+10,y*T+10,0,1,y*GW+x])}else{for(const c of[[0,0],[1,0],[0,1],[1,1]])set(x+c[0],y+c[1],WALL);M.deco.push([4,x*T+20,y*T+20,0,1,y*GW+x])}}
@@ -88,8 +88,9 @@ function genMap(kind,seed){
  city(){M.biome=M.B||'ash';road([[40,119],[40,0]],4);road([[0,60],[80,60]],4);road([[0,30],[80,30]],3);road([[0,90],[80,90]],3);town(3,6,36,26,9,.4,['#6b5a4c','#5c5f62']);town(45,6,78,26,9,.4,['#6b5a4c','#5c5f62']);town(3,34,36,56,9,.4,['#6b5a4c','#7d5a48']);town(45,34,78,56,9,.4,['#6b5a4c','#7d5a48']);town(3,64,36,86,9,.4,['#6b5a4c','#7d5a48']);town(45,64,78,86,9,.4,['#6b5a4c','#7d5a48']);town(3,94,34,112,9,.4,['#6b5a4c']);town(47,94,78,112,9,.4,['#6b5a4c']);
   pt(40,60,'Quảng trường',-1,110);pt(18,60,'Phố Tây',-1,95);pt(62,60,'Phố Đông',-1,95);scat(120,RUB,10,110);scat(30,HOG,50,70);crat(80,20,100)},
  };
- if(kind.includes(':')){const[k,b]=kind.split(':');M.B=b;K[k]();if(b&&k==='village')M.biome=b}else K[kind]();
+ if(typeof VMAP==='function')Object.assign(K,VMAP(M,{r,R,I,set,get,road,zig,tr,on,bld,blob,scat,crat,pt,hill,field,depth,town,onRoad,ty}));
+ if(kind.includes(':')){const[k,b]=kind.split(':');M.B=b;K[k]();if(b)M.biome=b}else K[kind]();
  dress();
  // dọn khu HQ
  for(const[x,y]of M.HQ){const a=x/T|0,b=y/T|0;for(let i=-6;i<=6;i++)for(let j=-3;j<=3;j++)if(ok(a+i,b+j)&&hyp(i,j*1.6)<6.5){const t=get(a+i,b+j);if(t!==WAT)set(a+i,b+j,GR)}M.blds=M.blds.filter(q=>q.c.every(c=>[WALL,WIN,BUN,EMB].includes(ty[c])))}
- M.seed=seed;return M}
+ if(M.deco0)M.deco.push(...M.deco0);M.deco0=null;M.seed=seed;return M}
