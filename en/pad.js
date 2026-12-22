@@ -1,6 +1,6 @@
 'use strict';
 /* ===== TAY CẦM, LƯU TRẬN, PHIÊN BẢN, KHỞI ĐỘNG ===== */
-const VERSION='3.5',NEWS=['Choose Vietnamese or English on the main screen','Your room survives switching apps to send the code, plus a new Connection test','2-player games connect between Wi-Fi and 5G, and switch routes when the network is unstable','First-person view in every battle: carry a rifle or drive a tank','2 players online: on the same side or against each other','3D sky, clouds and hand-held weapons'];
+const VERSION='3.6',NEWS=['Choose Vietnamese or English on the main screen','Your room survives switching apps to send the code, plus a new Connection test','2-player games connect between Wi-Fi and 5G, and switch routes when the network is unstable','First-person view in every battle: carry a rifle or drive a tank','2 players online: on the same side or against each other','3D sky, clouds and hand-held weapons'];
 /* tay cầm */
 let pb=[],pfoc=null,pcy=0;const vb=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
 function navB(){const root=['menu','brief','info','hud'].map($).find(e=>!e.hidden);return root?[...root.querySelectorAll('button:not(:disabled)')].filter(b=>b.offsetParent!==null&&vb(b)):[]}
