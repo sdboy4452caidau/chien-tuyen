@@ -1,6 +1,6 @@
 'use strict';
 /* ===== TAY CẦM, LƯU TRẬN, PHIÊN BẢN, KHỞI ĐỘNG ===== */
-const VERSION='3.1',NEWS=['Chơi 2 người nối được giữa Wi-Fi và 5G, tự đổi đường khi mạng chập chờn','Nhập vai góc nhìn thứ nhất trong mọi trận: cầm súng hoặc lái xe tăng','Chơi 2 người qua mạng: cùng phe hoặc đấu với nhau','Bầu trời, mây và súng cầm tay 3D'];
+const VERSION='3.2',NEWS=['Chơi 2 người nối được giữa Wi-Fi và 5G, tự đổi đường khi mạng chập chờn','Nhập vai góc nhìn thứ nhất trong mọi trận: cầm súng hoặc lái xe tăng','Chơi 2 người qua mạng: cùng phe hoặc đấu với nhau','Bầu trời, mây và súng cầm tay 3D'];
 /* tay cầm */
 let pb=[],pfoc=null,pcy=0;const vb=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
 function navB(){const root=['menu','brief','info','hud'].map($).find(e=>!e.hidden);return root?[...root.querySelectorAll('button:not(:disabled)')].filter(b=>b.offsetParent!==null&&vb(b)):[]}
@@ -23,7 +23,7 @@ function restore(s){cur=s.ms?MS.find(m=>m.id===s.ms):null;era=s.era;diff=s.diff;
 const LSK='chientuyen_tran';let svT=0;const saveG=()=>{const s=snap();try{if(s)localStorage.setItem(LSK,JSON.stringify(s))}catch(e){}return s},clearG=()=>{try{localStorage.removeItem(LSK)}catch(e){}},loadG=()=>{try{const s=JSON.parse(localStorage.getItem(LSK));return s&&s.v===1?s:null}catch(e){return null}};
 setInterval(()=>{if(G&&!G.demo&&!$('hud').hidden){G.over?clearG():saveG()}},12000);addEventListener('pagehide',saveG);document.addEventListener('visibilitychange',()=>document.hidden&&saveG());
 /* bản mới: so với version.json, lưu trận rồi tải lại */
-let vBad=0;async function chkV(){if(vBad>2)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const v=(await r.json()).version;if(v&&v!==VERSION&&!NET.on&&sessionStorage.getItem('vr')!==v){sessionStorage.setItem('vr',v);saveG();location.reload()}}catch(e){vBad++}}setInterval(chkV,180000);if(location.protocol!=='file:')setTimeout(chkV,4000);
+let vBad=0;async function chkV(){if(vBad>2)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const v=(await r.json()).version;if(v&&v!==VERSION&&!NET.on&&sessionStorage.getItem('vr')!==v){sessionStorage.setItem('vr',v);saveG();if(/github\.io$/.test(location.hostname))location.replace(location.pathname+'?v='+encodeURIComponent(v));else location.reload()}}catch(e){vBad++}}setInterval(chkV,180000);if(location.protocol!=='file:')setTimeout(chkV,4000);
 /* tự hạ/nâng độ phân giải để giữ khung hình */
 let pfA=0,pfN=0;function perf(dt){pfA+=dt;if(++pfN<50)return;const ms=pfA/pfN*1000;pfA=pfN=0;if(save.res===0)return;if(ms>27&&resK>.55){resK=Math.max(.55,resK*.86);resize()}else if(ms<17.6&&resK<1){resK=Math.min(1,resK*1.08);resize()}}
 /* cài đặt */
