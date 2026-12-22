@@ -90,6 +90,6 @@ input{font:700 24px "Saira Condensed",sans-serif;letter-spacing:.1em;text-transf
 /* ngôn ngữ: theo lựa chọn đã lưu; người chơi mới thì theo ngôn ngữ trình duyệt */
 var LANG=(function(){try{var s=localStorage.getItem('chientuyen'),l=(JSON.parse(s||'{}')||{}).lang;if(l==='vi'||l==='en')return l;if(s)return'vi'}catch(e){}return/^vi/i.test(navigator.language||'vi')?'vi':'en'})();
 if(LANG==='en'){document.documentElement.lang='en';document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset.en});document.querySelectorAll('[data-al]').forEach(function(e){e.setAttribute('aria-label',e.dataset.al)})}
-['data','map','viet','sim','gl','bake','models','scene','sound','ui','fps','relay','xl','net','pad'].forEach(function(f){var e=document.createElement('script');e.async=false;e.src=(LANG==='en'&&!/^(gl|bake|models|relay|xl|sound)$/.test(f)?'en/':'')+f+'.js?v=3.8';document.body.appendChild(e)});
+['data','map','viet','sim','gl','bake','models','scene','sound','ui','fps','relay','xl','net','pad'].forEach(function(f){var e=document.createElement('script');e.async=false;e.src=(LANG==='en'&&!/^(gl|bake|models|relay|xl|sound)$/.test(f)?'en/':'')+f+'.js?v=3.9';document.body.appendChild(e)});
 </script>
 </body></html>

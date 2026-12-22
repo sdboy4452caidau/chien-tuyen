@@ -191,7 +191,7 @@ function sndTick(dt){if(!AC||AC.state!=='running'||!G)return;const n=AC.currentT
  L.sort((a,b)=>b[0]-a[0]);for(const[,v,e,r0,q]of L.slice(0,6)){const own=FP.on&&FP.v===v,r=cl(r0,0,1.15),i='v'+v.id;if(e.horse||e.bike){if(r>.08)sLoop(i,'e:'+v.d.id,q,.5,.55+r*.5);continue}
   sLoop(i,'e:'+v.d.id,q,(own?.42:.3)*(.55+.45*Math.min(1,r*1.6)),(e.id+(1-e.id)*r)*(1+.012*Math.sin(n*1.7+v.id)),own?4200:0);if(r>.06)sLoop(i+'k',e.tr?'k:'+e.tr:'l:wheel',q,(own?.34:e.tr?.25:.12)*Math.min(1,.25+r),.35+r*.8,own?3200:0)}
  const dop=(p,q)=>{const vr=p._d?(q.d-p._d)/D:0;p._d=q.d;return cl(1-vr/1500,.72,1.35)};
- G.pl.forEach((p,i)=>{if(p.msl){if(p.t>4.7&&!p.wz){p.wz=1;sPlay('o:mslin',sPos(p.x,p.y,1100),1,n)}return}if(p.heli){const q=sPos(p.x,p.y,430);sLoop('h'+i,G.era==='vn'?'l:huey':'l:heli',q,.6,(p.drop?.92:1)*dop(p,q))}else{const q=sPos(p.x,p.y,520),m=G.era==='mod'||G.era==='vn';sLoop('p'+i,m?'l:jet':'l:prop',q,m?1:.75,dop(p,q))}});
+ G.pl.forEach((p,i)=>{if(p.msl){if(p.t>4.7&&!p.wz){p.wz=1;sPlay('o:mslin',sPos(p.x,p.y,1100),1,n)}return}if(p.heli){const q=sPos(p.x,p.y,430);sLoop('h'+i,G.era==='vn'?'l:huey':'l:heli',q,.6,(p.drop?.92:1)*dop(p,q))}else{const q=sPos(p.x,p.y,520),m=!p.cg&&(G.era==='mod'||G.era==='vn');sLoop('p'+i,m?'l:jet':'l:prop',q,m?1:.75,dop(p,q))}});
  G.dr.forEach((d,i)=>{const q=sPos(d.x,d.y,190);sLoop('d'+i,'l:drone',q,.42,dop(d,q))});
  {let b=null,bg=.03;for(const w of G.wr)if(G.t-w.t<w.burn&&w.burn>5){const q=sPos(w.x,w.y,130);if(q.g>bg){bg=q.g;b=q}}if(b)sLoop('f','l:fire',b,.4,1)}
  sLoop('w','l:wind',{g:G.demo?.3:1,p:0,f:9000},FP.on?.2:.12,1);

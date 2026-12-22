@@ -55,4 +55,4 @@ Pick **Tiếng Việt** or **English** at the top of the main screen. Two player
 
 ## Chiến tranh Việt Nam
 
-Bảy trận có thật, mỗi trận chọn được một trong hai phía: Khe Sanh 1968, Sài Gòn – Chợ Lớn (Mậu Thân 1968), Thành nội Huế 1968, Hạ Lào 719 (Đồi 31, Bản Đông), Snuol 1971, Thành cổ Quảng Trị 1972, An Lộc 1972. Bản đồ mô phỏng địa hình chính của từng nơi, đã thu nhỏ cho vừa trò chơi.
+Mười hai trận có thật, mỗi trận chọn được một trong hai phía: Khe Sanh 1968, Sài Gòn – Chợ Lớn (Mậu Thân 1968), Thành nội Huế 1968, Hạ Lào 719 (Đồi 31, Bản Đông), Snuol 1971, Thành cổ Quảng Trị 1972, Bình Long 1972 (Lộc Ninh, An Lộc, chốt chặn Tàu Ô), Ia Đrăng 1965, Đồi Thịt Băm 1969, Xuân Lộc 1975. Bản đồ mô phỏng địa hình chính của từng nơi, đã thu nhỏ cho vừa trò chơi.
