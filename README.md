@@ -46,3 +46,9 @@ Không cần cài đặt hay build. Mở thư mục bằng một máy chủ tĩn
 ## Ghi chú
 
 Mã nguồn, mô hình và hiệu ứng được tạo cùng Claude. Số liệu vũ khí là xấp xỉ; phần lịch sử được rút gọn cho trò chơi.
+
+## Ngôn ngữ / Language
+
+Chọn **Tiếng Việt** hoặc **English** ở góc trên màn hình chính. Hai người chơi có thể dùng hai ngôn ngữ khác nhau.
+
+Pick **Tiếng Việt** or **English** at the top of the main screen. Two players can use different languages.
