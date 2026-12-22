@@ -1,11 +1,13 @@
 # Chiến Tuyến
 
-Game chiến thuật thời gian thực (RTS) 3D chạy ngay trong trình duyệt, tiếng Việt, một người chơi đấu với máy.
+Game chiến thuật thời gian thực (RTS) 3D chạy ngay trong trình duyệt, tiếng Việt. Chơi một mình với máy hoặc hai người qua mạng, chỉ huy từ trên cao hoặc nhập vai góc nhìn thứ nhất.
 
 **Chơi ngay:** https://sdboy4452caidau.github.io/chien-tuyen/
 
 ![Fallujah](anh-fallujah.png)
 ![Stalingrad](anh-stalingrad.png)
+![Nhập vai ở Fallujah](anh-nhap-vai-fallujah.png)
+![Nhập vai ở Stalingrad](anh-nhap-vai-stalingrad.png)
 
 ## Có gì trong game
 
@@ -16,7 +18,15 @@ Game chiến thuật thời gian thực (RTS) 3D chạy ngay trong trình duyệ
 - Xây hào, lô cốt, bãi mìn; nhà, tường, cây và mặt đất đều phá được
 - Pháo kích, không kích, trực thăng, đổ quân, drone FPV, tên lửa
 
-## Điều khiển
+## Nhập vai góc nhìn thứ nhất
+
+Chọn "Nhập vai bắn súng" trước trận, hoặc chọn một đơn vị rồi bấm "Nhập vai". Máy chỉ huy phần quân còn lại. WASD chạy, chuột ngắm và bắn, R nạp đạn, G lựu đạn, C ngồi, Z nằm, F cứu đồng đội, T ra lệnh cho đội, X đổi người, Tab về chỉ huy. Điện thoại có cần ảo và nút bắn.
+
+## Chơi 2 người
+
+Bấm "Chơi 2 người", một người tạo phòng rồi gửi mã 5 ký tự hoặc link. Có thể cùng phe trong 10 trận hoặc đấu với nhau. Hai trình duyệt nối trực tiếp qua WebRTC; máy chủ PeerJS công cộng chỉ dùng để hai máy tìm thấy nhau. Một số mạng di động chặn kết nối trực tiếp.
+
+## Điều khiển khi chỉ huy
 
 | | Cảm ứng | Chuột, phím | Tay cầm |
 |---|---|---|---|
