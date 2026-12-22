@@ -1,6 +1,6 @@
 'use strict';
 /* ===== TAY CẦM, LƯU TRẬN, PHIÊN BẢN, KHỞI ĐỘNG ===== */
-const VERSION='3.0',NEWS=['Nhập vai góc nhìn thứ nhất trong mọi trận: cầm súng hoặc lái xe tăng','Chơi 2 người qua mạng: cùng phe hoặc đấu với nhau','Bầu trời, mây và súng cầm tay 3D'];
+const VERSION='3.1',NEWS=['Chơi 2 người nối được giữa Wi-Fi và 5G, tự đổi đường khi mạng chập chờn','Nhập vai góc nhìn thứ nhất trong mọi trận: cầm súng hoặc lái xe tăng','Chơi 2 người qua mạng: cùng phe hoặc đấu với nhau','Bầu trời, mây và súng cầm tay 3D'];
 /* tay cầm */
 let pb=[],pfoc=null,pcy=0;const vb=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
 function navB(){const root=['menu','brief','info','hud'].map($).find(e=>!e.hidden);return root?[...root.querySelectorAll('button:not(:disabled)')].filter(b=>b.offsetParent!==null&&vb(b)):[]}

@@ -24,7 +24,7 @@ Chọn "Nhập vai bắn súng" trước trận, hoặc chọn một đơn vị 
 
 ## Chơi 2 người
 
-Bấm "Chơi 2 người", một người tạo phòng rồi gửi mã 5 ký tự hoặc link. Có thể cùng phe trong 10 trận hoặc đấu với nhau. Hai trình duyệt nối trực tiếp qua WebRTC; máy chủ PeerJS công cộng chỉ dùng để hai máy tìm thấy nhau. Một số mạng di động chặn kết nối trực tiếp.
+Bấm "Chơi 2 người", một người tạo phòng rồi gửi mã 5 ký tự hoặc link. Có thể cùng phe trong 10 trận hoặc đấu với nhau. Game thử nối trực tiếp bằng WebRTC trước (tìm nhau qua máy chủ PeerJS công cộng). Nếu mạng chặn, ví dụ một bên Wi-Fi một bên 5G, dữ liệu tự đi qua máy chủ MQTT công cộng, được nén và mã hoá bằng khoá sinh từ mã phòng.
 
 ## Điều khiển khi chỉ huy
 
