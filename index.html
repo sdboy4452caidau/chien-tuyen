@@ -75,21 +75,23 @@ h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 #fpsR{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:228px;display:flex;flex-wrap:wrap-reverse;flex-direction:row-reverse;gap:9px;align-items:flex-end}
 #fpsR button{width:66px;height:66px;border-radius:50%;padding:0;font-size:15px;line-height:1.05;border:1.5px solid rgba(244,239,226,.4)}#fpsR .fire{width:94px;height:94px;font-size:20px;background:rgba(216,67,42,.72);order:-1}#fpsR .hot{background:#4f7030}
 #joy{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid rgba(244,239,226,.35);background:rgba(18,16,13,.25)}#joy i{position:absolute;left:34px;top:34px;width:40px;height:40px;border-radius:50%;background:rgba(244,239,226,.55)}
-.fps #cS,.fps #res{display:none}.fps #top{background:none;justify-content:flex-end}.fps #mm{opacity:.85}.fps #note{max-width:230px;margin-top:150px}
+.fps #cS,.fps #res{display:none}.fps #top{background:none;justify-content:flex-end}.fps #mm{opacity:.85}.fps #note{max-width:230px;margin-top:214px}.cmdr #note{max-width:40vw}
+#role{position:absolute;right:8px;top:160px;display:flex;gap:6px;align-items:center;padding:6px 10px;background:var(--red)}@media(min-width:900px){#role{top:226px}}@media(max-height:480px){#role{top:124px}}
+.fps #role,.fps #hint,.cmdr #fpsR{display:none}.cmdr #mm{width:min(54vw,calc((100dvh - 200px)*.667),300px);height:auto;aspect-ratio:2/3;opacity:1}#fps #fpsT .hot{background:var(--red)}#fps #fpsT .on{background:var(--ink);color:#1c1814}#fps{z-index:0}#hud{z-index:1}.fps #act button{min-height:44px}
 input{font:700 24px "Saira Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--pan);color:var(--ink);border:1.5px solid #6a5d4c;border-radius:4px;padding:8px 12px;min-height:48px;flex:2 1 160px;user-select:text;-webkit-user-select:text}input::placeholder{letter-spacing:0;text-transform:none;font-weight:500;color:var(--dim)}
-@media(orientation:landscape) and (max-height:520px){#fpsT{top:96px}#fpsT button{min-height:36px}#fpsR button{width:56px;height:56px}#fpsR .fire{width:80px;height:80px}}
+@media(orientation:landscape) and (max-height:520px){#fpsT{top:108px;flex-direction:row;flex-wrap:wrap;max-width:62vw}.fps #note{margin-top:62px}#fpsT button{min-height:40px}#fpsR button{width:56px;height:56px}#fpsR .fire{width:80px;height:80px}}
 </style>
 <div id="fps" hidden><div id="fpsT"></div><div id="joy" hidden><i></i></div><div id="fpsR"></div></div>
 <div id="hud" hidden>
 <div id="top"><div id="res"></div><div id="ctl"><button id="cS" aria-label="Tốc độ" data-al="Speed">1×</button><button id="cP" aria-label="Tạm dừng" data-al="Pause"></button><button id="cM" aria-label="Menu"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button></div></div>
 <div id="low"><div id="obj"><div id="ot"></div><div id="note"></div></div>
-<canvas id="mm" width="192" height="288" aria-label="Bản đồ nhỏ" data-al="Minimap"></canvas></div>
+<canvas id="mm" width="192" height="288" aria-label="Bản đồ nhỏ" data-al="Minimap"></canvas><button id="role"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 1v5M10 14v5M1 10h5M14 10h5"/></svg><span data-en="First person">Nhập vai</span></button></div>
 <div id="bot"><div id="hint" hidden><span></span><button data-en="Got it">Đã hiểu</button></div><div id="pan" hidden></div><div id="cards"></div><div id="act"></div></div>
 </div>
 <script>
 /* ngôn ngữ: theo lựa chọn đã lưu; người chơi mới thì theo ngôn ngữ trình duyệt */
 var LANG=(function(){try{var s=localStorage.getItem('chientuyen'),l=(JSON.parse(s||'{}')||{}).lang;if(l==='vi'||l==='en')return l;if(s)return'vi'}catch(e){}return/^vi/i.test(navigator.language||'vi')?'vi':'en'})();
 if(LANG==='en'){document.documentElement.lang='en';document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset.en});document.querySelectorAll('[data-al]').forEach(function(e){e.setAttribute('aria-label',e.dataset.al)})}
-['data','map','viet','sim','gl','bake','models','scene','sound','ui','fps','relay','xl','net','pad'].forEach(function(f){var e=document.createElement('script');e.async=false;e.src=(LANG==='en'&&!/^(gl|bake|models|relay|xl|sound)$/.test(f)?'en/':'')+f+'.js?v=3.9';document.body.appendChild(e)});
+['data','map','viet','sim','gl','bake','models','scene','sound','ui','fps','relay','xl','net','pad'].forEach(function(f){var e=document.createElement('script');e.async=false;e.src=(LANG==='en'&&!/^(gl|bake|models|relay|xl|sound)$/.test(f)?'en/':'')+f+'.js?v=4.0';document.body.appendChild(e)});
 </script>
 </body></html>

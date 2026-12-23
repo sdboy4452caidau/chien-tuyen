@@ -20,7 +20,7 @@ Game chiến thuật thời gian thực (RTS) 3D chạy ngay trong trình duyệ
 
 ## Nhập vai góc nhìn thứ nhất
 
-Chọn "Nhập vai bắn súng" trước trận, hoặc chọn một đơn vị rồi bấm "Nhập vai". Máy chỉ huy phần quân còn lại. WASD chạy, chuột ngắm và bắn, R nạp đạn, G lựu đạn, C ngồi, Z nằm, F cứu đồng đội, T ra lệnh cho đội, X đổi người, Tab về chỉ huy. Điện thoại có cần ảo và nút bắn.
+Bấm "Nhập vai" trước trận, hoặc nút "Nhập vai" dưới bản đồ nhỏ bất cứ lúc nào. Vừa đánh vừa chỉ huy: bấm "Ra lệnh" (phím Q), chọn đội, chạm mặt đất hoặc bản đồ; gọi quân, xây và gọi pháo cũng ở đó. Máy chỉ huy phần quân bạn chưa ra lệnh. WASD chạy, chuột ngắm và bắn, R nạp đạn, G lựu đạn, C ngồi, Z nằm, F cứu đồng đội, T ra lệnh cho đội, X đổi người, Tab về chỉ huy. Điện thoại có cần ảo và nút bắn.
 
 ## Chơi 2 người
 
